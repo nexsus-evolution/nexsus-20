@@ -1,0 +1,471 @@
+/* 
+===========================================
+⚠️ NEXSUS EVOLUTION FUTURE - CSS OTTIMIZZATO ⚠️
+===========================================
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ========================== VARIABILI CSS ========================== */
+:root {
+    --grad: linear-gradient(
+        90deg,
+        #2aff40 0%,
+        #ffd21a 20%,
+        #00c8ff 40%,
+        #0070ff 55%,
+        #9c27ff 70%,
+        #ff7b00 85%,
+        #f9ff00 100%
+    );
+    --gold-border: linear-gradient(45deg, #8B4513, #DAA520, #B8860B, #8B4513);
+}
+
+/* ========================== MATRIX BACKGROUND ========================== */
+#matrixCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: #000;
+}
+
+/* ========================== LOGO CONTAINER ========================== */
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    text-align: center;
+    margin-bottom: 100px;
+    padding: 20px;
+}
+
+.main-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 30px;
+}
+
+.logo-x {
+    font-size: clamp(380px, 15vw, 570px);
+    font-weight: 900;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-right: -20px;
+    animation: waveColors 6s ease-in-out infinite;
+}
+
+.logo-nexsus {
+    display: flex;
+    margin-left: -20px;
+}
+
+.logo-nexsus .letter {
+    font-size: clamp(190px, 8vw, 247px);
+    font-weight: 900;
+    background: linear-gradient(45deg, #2aff40 0%, #00c8ff 25%, #0070ff 50%, #9c27ff 75%, #ff7b00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: waveColors 6s ease-in-out infinite, hola 1.5s ease-in-out infinite;
+}
+
+.subtitle {
+    font-size: clamp(32px, 3vw, 46px);
+    font-weight: 700;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 40px;
+    animation: waveColors 6s ease-in-out infinite;
+}
+
+.evolution-future {
+    font-size: clamp(76px, 6vw, 152px);
+    font-weight: 900;
+    background: linear-gradient(45deg, #2aff40 0%, #00c8ff 30%, #9c27ff 60%, #ff7b00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 30px;
+    animation: waveColors 6s ease-in-out infinite;
+}
+
+.community-subtitle {
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 600;
+    background: linear-gradient(90deg, #00c8ff 0%, #2aff40 25%, #9c27ff 50%, #ffd21a 75%, #ff7b00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: waveColors 6s ease-in-out infinite;
+}
+
+/* ========================== ANIMAZIONI ========================== */
+@keyframes waveColors {
+    0% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(180deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes hola {
+    0% { filter: hue-rotate(0deg) brightness(0.85); }
+    50% { filter: hue-rotate(0deg) brightness(1.1); }
+    100% { filter: hue-rotate(0deg) brightness(0.85); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* ========================== MENU HAMBURGER ========================== */
+.hamburger-menu {
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    z-index: 1000;
+}
+
+.hamburger-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #2aff40;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.hamburger-x {
+    position: absolute;
+    font-size: 40px;
+    font-weight: bold;
+    color: #2aff40;
+    opacity: 0.3;
+    z-index: 1;
+}
+
+.hamburger-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 2;
+}
+
+.hamburger-lines span {
+    width: 25px;
+    height: 3px;
+    background: #2aff40;
+    transition: all 0.3s ease;
+}
+
+.menu-dropdown {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    background: rgba(0, 0, 0, 0.95);
+    border: 2px solid #2aff40;
+    border-radius: 15px;
+    padding: 20px;
+    min-width: 350px;
+    max-height: 400px;
+    overflow-y: auto;
+    display: none;
+    color: #fff;
+}
+
+.menu-dropdown.active {
+    display: block;
+}
+
+.menu-item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(42, 255, 64, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+.menu-item:hover {
+    color: #2aff40;
+    padding-left: 10px;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+/* ========================== ELEMENTI FISSI ========================== */
+.alison-button {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 1000;
+    background: var(--grad);
+    color: #000;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 25px;
+    font-weight: 900;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ai-icon {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    width: 80px;
+    height: 80px;
+    background: #2aff40;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    animation: pulse 2s infinite;
+    box-shadow: 0 0 20px rgba(42, 255, 64, 0.5);
+    cursor: pointer;
+}
+
+/* ========================== SEZIONI ========================== */
+.talk-record-section {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px 30px;
+    border-radius: 30px;
+    background: linear-gradient(45deg, rgba(42, 255, 64, 0.15), rgba(0, 200, 255, 0.15));
+    border: 3px solid;
+    border-image: var(--gold-border) 1;
+    text-align: center;
+    position: relative;
+    min-height: 350px;
+    box-shadow: 
+        0 10px 30px rgba(0,0,0,0.3),
+        0 0 20px rgba(42, 255, 64, 0.2),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px 25px;
+    border-radius: 25px;
+    background: linear-gradient(45deg, rgba(42, 255, 64, 0.12), rgba(0, 200, 255, 0.12));
+    border: 2px solid;
+    border-image: var(--gold-border) 1;
+    text-align: center;
+    position: relative;
+    min-height: 400px;
+    visibility: visible;
+    opacity: 1;
+    box-shadow: 
+        0 8px 25px rgba(0,0,0,0.25),
+        0 0 15px rgba(42, 255, 64, 0.15),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+    transition: all 0.3s ease;
+}
+
+.section:hover, .talk-record-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 15px 35px rgba(0,0,0,0.3),
+        0 0 25px rgba(42, 255, 64, 0.25),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+.section-title {
+    font-size: clamp(30px, 5vw, 60px);
+    font-weight: 900;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 40px;
+    animation: waveColors 6s infinite linear, hola 1.5s infinite ease-in-out;
+    letter-spacing: 3px;
+}
+
+.section-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+/* ========================== CONTATTI ========================== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+.contact-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-button {
+    background: linear-gradient(45deg, #2aff40, #00c8ff);
+    color: #000;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.contact-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(42, 255, 64, 0.3);
+}
+
+/* ========================== PRICING ========================== */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.pricing-card {
+    background: rgba(42, 255, 64, 0.1);
+    border: 2px solid #2aff40;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.pricing-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(42, 255, 64, 0.3);
+}
+
+.pricing-card h3 {
+    color: #2aff40;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 32px;
+    font-weight: bold;
+    color: #00c8ff;
+    margin-bottom: 20px;
+}
+
+/* ========================== RESPONSIVE ========================== */
+@media (max-width: 768px) {
+    .hamburger-menu {
+        top: 20px;
+        left: 20px;
+    }
+    
+    .hamburger-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .alison-button {
+        top: 20px;
+        right: 20px;
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+    
+    .ai-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 25px;
+    }
+    
+    .menu-dropdown {
+        width: 300px;
+    }
+    
+    .talk-record-section {
+        margin: 20px 15px;
+        padding: 20px 15px;
+        min-height: 280px;
+        border-radius: 20px;
+    }
+    
+    .section {
+        margin: 20px 15px;
+        padding: 25px 15px;
+        min-height: 320px;
+        border-radius: 20px;
+    }
+    
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .logo-container {
+        min-height: 60vh;
+        margin-bottom: 60px;
+        padding: 15px;
+    }
+    
+    body {
+        padding-bottom: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-button {
+        font-size: 12px;
+        padding: 10px 15px;
+    }
+}
